@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUBAY Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Pacifico&family=Dancing+Script:wght@600;700&family=Permanent+Marker&family=Fredoka:wght@500;600&family=Special+Elite&family=Indie+Flower&display=swap" rel="stylesheet">
+    <!-- Sumber data frame yang SAMA dengan halaman studio: tambah frame di frames-engine.js, index ikut otomatis -->
+    <script src="frames-engine.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                        handwriting: ['"Caveat"', 'cursive']
+                    },
+                    colors: {
+                        cream: { 50: '#FDFBF7', 100: '#F7F3EB', 200: '#EFE8DA' },
+                        charcoal: { 800: '#22222A', 900: '#16161C', 950: '#0D0D11' }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden bg-cream-50 dark:bg-charcoal-950 text-charcoal-900 dark:text-stone-100 font-sans antialiased transition-colors duration-300 selection:bg-rose-500 selection:text-white">
+
+    <!-- Navbar Beranda -->
+    <header class="sticky top-0 z-40 bg-cream-50/90 dark:bg-charcoal-950/90 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+            <a href="index.html" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+                <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-tr from-rose-600 via-pink-500 to-amber-400 flex items-center justify-center shadow-lg shadow-rose-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <span class="block truncate font-serif font-bold text-base sm:text-xl tracking-tight text-charcoal-900 dark:text-white">CUBAY Studios</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-600 dark:text-stone-300">
+                <a href="#koleksi-frame" class="hover:text-rose-600 dark:hover:text-rose-400 transition">Koleksi Frame (<span id="navFrameCount">…</span>)</a>
+                <a href="#cara-main" class="hover:text-rose-600 dark:hover:text-rose-400 transition">Cara Mainnya</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button type="button" onclick="toggleTheme()" aria-label="Ganti Tema"
+                    class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-charcoal-900 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 text-xs font-bold shadow-sm transition active:scale-95">
+                    <span id="themeIconSun" class="hidden text-amber-400 text-sm">☀️</span>
+                    <span id="themeIconMoon" class="text-indigo-600 text-sm">🌙</span>
+                    <span id="themeLabel" class="hidden sm:inline">Mode Gelap</span>
+                </button>
+
+                <a href="sesi-foto.html" class="px-3.5 sm:px-5 py-2.5 rounded-full bg-charcoal-900 dark:bg-rose-600 hover:bg-rose-600 dark:hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                    <span class="sm:hidden">Gas Foto</span>
+                    <span class="hidden sm:inline">Gas Foto Sekarang!</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-8 pb-14 sm:pt-16 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 max-w-full rounded-2xl sm:rounded-full bg-white dark:bg-charcoal-900 border border-stone-200 dark:border-stone-800 shadow-sm text-[11px] sm:text-xs font-semibold text-stone-700 dark:text-stone-300 text-left leading-snug">
+                    <span class="w-2 h-2 shrink-0 rounded-full bg-rose-500 animate-ping"></span>
+                    <span>Photobooth Online Rasa Studio Mall Bekasi • Gratis!</span>
+                </div>
+
+                <h1 class="font-serif font-extrabold text-[2rem] sm:text-5xl lg:text-[3.5rem] leading-[1.15] sm:leading-[1.12] tracking-tight text-charcoal-900 dark:text-white">
+                    Abadikan Momen Kece Lu Bareng <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-pink-500 to-amber-500">CUBAY Studios</span>, Bro!
+                </h1>
+
+                <p class="text-[15px] sm:text-lg text-stone-600 dark:text-stone-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Kaga usah jauh-jauh antre di mall cuma buat foto strip estetik. Langsung jepret pake kamera HP atau laptop lu, pilih <strong><span id="heroFrameCount">puluhan</span> frame kece</strong>, ganti background, tempel stiker lucu, terus simpen kualitas HD!
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                    <a href="sesi-foto.html" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-rose-600/25 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
+                        <span>Mulai Sesi Foto</span>
+                    </a>
+                    <a href="#koleksi-frame" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white dark:bg-charcoal-900 hover:bg-stone-100 dark:hover:bg-stone-800 text-charcoal-900 dark:text-stone-100 border border-stone-200 dark:border-stone-800 font-bold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition">
+                        <span>Liat Koleksi Frame</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mockup Strip Kanan (di HP ukurannya dikecilin biar muat layar) -->
+            <div class="lg:col-span-6 relative flex items-center justify-center">
+                <div class="relative w-full max-w-md h-[360px] sm:h-[440px] flex items-center justify-center">
+                    <div class="absolute left-0 sm:left-4 w-32 sm:w-48 bg-rose-100 border-2 border-rose-300 rounded-2xl p-2 sm:p-2.5 shadow-xl -rotate-12 transform hover:-rotate-6 transition duration-300">
+                        <div class="space-y-1.5">
+                            <div class="aspect-[4/3] rounded-lg bg-rose-200/80 flex items-center justify-center text-xl sm:text-2xl">🎀</div>
+                            <div class="aspect-[4/3] rounded-lg bg-rose-200/80 flex items-center justify-center text-xl sm:text-2xl">✨</div>
+                            <div class="aspect-[4/3] rounded-lg bg-rose-200/80 flex items-center justify-center text-xl sm:text-2xl">🍓</div>
+                        </div>
+                        <p class="mt-2 text-center font-handwriting font-bold text-rose-900 text-xs sm:text-sm">Pink Coquette</p>
+                    </div>
+
+                    <div class="relative z-10 w-36 sm:w-52 bg-neutral-900 border-2 border-amber-500/40 rounded-2xl p-2.5 sm:p-3 shadow-2xl transform hover:scale-105 transition duration-300">
+                        <div class="flex justify-between text-[8px] font-mono text-amber-400/80 mb-1.5 px-1">
+                            <span>KODAK 400</span><span>35MM</span>
+                        </div>
+                        <div class="space-y-1.5 sm:space-y-2">
+                            <div class="aspect-[4/3] rounded bg-stone-800 flex items-center justify-center text-2xl sm:text-3xl">📸</div>
+                            <div class="aspect-[4/3] rounded bg-stone-800 flex items-center justify-center text-2xl sm:text-3xl">✌️</div>
+                            <div class="aspect-[4/3] rounded bg-stone-800 flex items-center justify-center text-2xl sm:text-3xl">🔥</div>
+                        </div>
+                        <p class="mt-2 sm:mt-2.5 text-center font-mono text-[9px] sm:text-[10px] tracking-widest text-amber-300 uppercase">35MM FILM ROLL</p>
+                    </div>
+
+                    <div class="absolute right-0 sm:right-4 w-32 sm:w-48 bg-[#F4F1EA] border-2 border-stone-800 rounded-2xl p-2 sm:p-2.5 shadow-xl rotate-12 transform hover:rotate-6 transition duration-300">
+                        <p class="text-[7px] sm:text-[8px] font-serif font-extrabold text-center border-b border-stone-800 pb-1 mb-1.5 text-stone-900">KABAR BEKASI HARI INI</p>
+                        <div class="space-y-1.5">
+                            <div class="aspect-[4/3] rounded bg-stone-300 flex items-center justify-center text-xl sm:text-2xl">🗞️</div>
+                            <div class="aspect-[4/3] rounded bg-stone-300 flex items-center justify-center text-xl sm:text-2xl">😎</div>
+                            <div class="aspect-[4/3] rounded bg-stone-300 flex items-center justify-center text-xl sm:text-2xl">💫</div>
+                        </div>
+                        <p class="mt-2 text-center font-serif font-bold text-stone-900 text-[10px] sm:text-xs">Edisi Spesial 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Koleksi Frame: otomatis dari FrameEngine (frames-engine.js), sama persis dengan halaman studio -->
+    <section id="koleksi-frame" class="py-12 sm:py-20 bg-white dark:bg-charcoal-900 border-y border-stone-200/80 dark:border-stone-800 transition-colors scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-rose-600 dark:text-rose-400 font-bold">Koleksi Frame Studio</span>
+                    <h2 class="font-serif font-bold text-2xl sm:text-4xl text-charcoal-900 dark:text-white mt-1">
+                        Pilih Frame Favorit Lu (<span id="totalFrameCounter">…</span> Gaya)
+                    </h2>
+                    <p class="text-sm text-stone-600 dark:text-stone-400 mt-2 max-w-2xl">
+                        Klik <strong>"Pake Frame Ini"</strong> di salah satu desain buat langsung masuk ke ruang jepret.
+                    </p>
+                </div>
+
+                <!-- Filter Kategori (dibuat otomatis dari kategori yang ada di daftar frame) -->
+                <div id="landingCatList" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Grid Kartu Frame -->
+            <div id="landingFrameGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Cara Mainnya -->
+    <section id="cara-main" class="py-12 sm:py-20 bg-cream-50 dark:bg-charcoal-950 transition-colors scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-rose-600 dark:text-rose-400 font-bold">Gampang Banget</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-4xl text-charcoal-900 dark:text-white mt-1">4 Langkah Foto Ala Studio</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-white dark:bg-charcoal-900 p-5 sm:p-6 rounded-3xl border border-stone-200/80 dark:border-stone-800 shadow-sm">
+                    <span class="w-10 h-10 rounded-2xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-mono font-bold flex items-center justify-center mb-4">01</span>
+                    <h3 class="font-bold text-base mb-1.5">Pilih Frame Kece</h3>
+                    <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">Tentukan model strip (1×4, 2×4, Grid) sama desain bingkai favorit lu.</p>
+                </div>
+                <div class="bg-white dark:bg-charcoal-900 p-5 sm:p-6 rounded-3xl border border-stone-200/80 dark:border-stone-800 shadow-sm">
+                    <span class="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-mono font-bold flex items-center justify-center mb-4">02</span>
+                    <h3 class="font-bold text-base mb-1.5">Nyalain Kamera</h3>
+                    <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">Izinin akses webcam atau upload foto dari galeri HP lu.</p>
+                </div>
+                <div class="bg-white dark:bg-charcoal-900 p-5 sm:p-6 rounded-3xl border border-stone-200/80 dark:border-stone-800 shadow-sm">
+                    <span class="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-mono font-bold flex items-center justify-center mb-4">03</span>
+                    <h3 class="font-bold text-base mb-1.5">Jepret Satu-Satu</h3>
+                    <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">Klik Gas Cekrek, tunggu countdown 3, 5, atau 10 detik, lalu pilih <strong>Ulangi</strong> atau <strong>Pakai ini</strong> buat tiap foto.</p>
+                </div>
+                <div class="bg-white dark:bg-charcoal-900 p-5 sm:p-6 rounded-3xl border border-stone-200/80 dark:border-stone-800 shadow-sm">
+                    <span class="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-mono font-bold flex items-center justify-center mb-4">04</span>
+                    <h3 class="font-bold text-base mb-1.5">Edit & Simpen HD</h3>
+                    <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">Hapus background, pasang filter, tempel stiker, tulis caption, terus simpen hasilnya resolusi tinggi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white dark:bg-charcoal-900 border-t border-stone-200 dark:border-stone-800 py-8 px-4 text-center text-xs text-stone-500 dark:text-stone-400">
+        <p class="font-serif font-bold text-base text-charcoal-900 dark:text-white mb-1">CUBAY Studios</p>
+        <p>Dibikin penuh cinta buat anak Bekasi & sekitarnya • 100% Privasi Aman di Browser Lu</p>
+    </footer>
+
+    <script>
+        let currentCategory = 'all';
+
+        // Label kategori yang sudah dikenal; kategori baru otomatis dapat label dari namanya
+        const CATEGORY_LABELS = {
+            aesthetic: 'Estetik & Pastel',
+            editorial: 'Editorial & Film',
+            pattern: 'Motif & Y2K'
+        };
+        const catLabel = (c) => CATEGORY_LABELS[c] || (c.charAt(0).toUpperCase() + c.slice(1));
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            try { localStorage.setItem('luminabooth-theme', theme); } catch (e) {}
+            document.getElementById('themeIconSun').classList.toggle('hidden', !isDark);
+            document.getElementById('themeIconMoon').classList.toggle('hidden', isDark);
+            document.getElementById('themeLabel').textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+        }
+
+        function toggleTheme() {
+            applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+        }
+
+        // Daftar frame diambil dari FrameEngine, sumber yang sama dengan halaman studio
+        function getFrames() {
+            return (window.FrameEngine && window.FrameEngine.getAllFrames) ? window.FrameEngine.getAllFrames() : [];
+        }
+
+        // Thumbnail digambar pakai fungsi FrameEngine yang sama dengan studio,
+        // jadi frame baru langsung tampil dengan desain aslinya tanpa edit index.html
+        function drawFrameThumb(canvas, frame) {
+            const E = window.FrameEngine;
+            const photoW = 460, photoH = 220, footerH = 104;
+            const padX = frame.type === 'film35' ? 44 : frame.type === 'toybox' ? 70 : 28;
+            const headerH = frame.type === 'newspaper' ? 76 : 28;
+            const W = padX * 2 + photoW;
+            const H = headerH + photoH + footerH;
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            E.paintBackground(ctx, frame, W, H, { color1: '#f43f5e', color2: '#fbbf24', useGradient: true });
+            E.decorateHeaderAndFooter(ctx, frame, 0, W, H, padX, headerH, footerH);
+
+            // Jendela foto berisi siluet orang, supaya terbaca sebagai "foto"
+            const x = padX, y = headerH;
+            ctx.save();
+            E.drawRoundedRect(ctx, x, y, photoW, photoH, 10);
+            ctx.clip();
+            ctx.fillStyle = frame.slotBg || '#E2E8F0';
+            ctx.fillRect(x, y, photoW, photoH);
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            ctx.beginPath(); ctx.arc(x + photoW / 2, y + photoH * 0.42, photoH * 0.17, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(x + photoW / 2, y + photoH * 1.02, photoH * 0.38, photoH * 0.34, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            E.decorateSlot(ctx, frame, x, y, photoW, photoH, 0);
+
+            // Nama frame di area caption plakat footer
+            const tb = E.getFooterBox
+                ? E.getFooterBox(0, W, H, padX, footerH, frame)
+                : { cx: W / 2, captionCy: H - footerH / 2 };
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '700 28px "Caveat", cursive';
+            ctx.fillStyle = frame.text || '#18181D';
+            ctx.fillText(frame.name, tb.cx, tb.captionCy);
+        }
+
+        const catBtnClass = (active) => 'landing-cat-btn px-4 py-2 rounded-full text-xs font-bold transition ' +
+            (active ? 'bg-charcoal-900 dark:bg-rose-600 text-white'
+                    : 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700');
+
+        // Tombol kategori + jumlah frame, dibuat otomatis dari data
+        function renderCategoryButtons() {
+            const frames = getFrames();
+            const cats = [];
+            frames.forEach(f => { const c = f.category || 'lainnya'; if (!cats.includes(c)) cats.push(c); });
+            const items = [{ id: 'all', label: 'Semua', count: frames.length }]
+                .concat(cats.map(c => ({ id: c, label: catLabel(c), count: frames.filter(f => (f.category || 'lainnya') === c).length })));
+
+            const list = document.getElementById('landingCatList');
+            list.innerHTML = items.map(it =>
+                `<button type="button" data-cat="${it.id}" class="${catBtnClass(it.id === currentCategory)}">${it.label} <span class="opacity-70">(${it.count})</span></button>`
+            ).join('');
+            list.querySelectorAll('.landing-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    renderLandingFrames(btn.dataset.cat);
+                    list.querySelectorAll('.landing-cat-btn').forEach(b => { b.className = catBtnClass(b.dataset.cat === currentCategory); });
+                });
+            });
+        }
+
+        function renderLandingFrames(category = currentCategory) {
+            currentCategory = category;
+            const allFrames = getFrames();
+            const grid = document.getElementById('landingFrameGrid');
+
+            // Semua penghitung jumlah frame ikut otomatis
+            document.getElementById('totalFrameCounter').textContent = allFrames.length;
+            document.getElementById('navFrameCount').textContent = allFrames.length;
+            document.getElementById('heroFrameCount').textContent = allFrames.length || 'puluhan';
+
+            if (!allFrames.length) {
+                grid.innerHTML = '<p class="col-span-full text-center text-sm text-stone-500 dark:text-stone-400 py-10">Daftar frame belum termuat. Pastikan file <code>frames-engine.js</code> ada satu folder dengan halaman ini.</p>';
+                return;
+            }
+
+            const filtered = category === 'all' ? allFrames : allFrames.filter(f => (f.category || 'lainnya') === category);
+
+            grid.innerHTML = filtered.map(frame => `
+                <div class="group bg-cream-50 dark:bg-charcoal-950 border border-stone-200/90 dark:border-stone-800 rounded-3xl p-3 sm:p-4 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <div class="relative mb-3 sm:mb-3.5">
+                            <canvas data-thumb-id="${frame.id}" class="block w-full h-auto rounded-2xl border border-stone-200 dark:border-stone-700 shadow-inner"></canvas>
+                            <span class="absolute left-2 bottom-2 text-[9px] font-mono uppercase font-bold px-2 py-0.5 rounded-full bg-charcoal-950/70 text-white">${frame.badge || 'Frame'}</span>
+                        </div>
+
+                        <h3 class="font-bold text-sm text-charcoal-900 dark:text-white">${frame.name}</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5 line-clamp-2">${frame.desc || ''}</p>
+                    </div>
+
+                    <a href="sesi-foto.html?frame=${encodeURIComponent(frame.id)}"
+                        class="mt-4 w-full py-2.5 px-2 sm:px-3 rounded-xl bg-charcoal-900 dark:bg-stone-800 group-hover:bg-rose-600 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <span>Pake Frame Ini</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+            `).join('');
+
+            grid.querySelectorAll('canvas[data-thumb-id]').forEach(cv => {
+                const frame = allFrames.find(f => f.id === cv.dataset.thumbId);
+                if (frame) drawFrameThumb(cv, frame);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            let savedTheme = 'light';
+            try { savedTheme = localStorage.getItem('luminabooth-theme') || 'light'; } catch (e) {}
+            applyTheme(savedTheme);
+            renderCategoryButtons();
+            renderLandingFrames('all');
+
+            // Gambar ulang thumbnail setelah font Caveat selesai dimuat
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => renderLandingFrames(currentCategory));
+            }
+        });
+    </script>
+</body>
+</html>
