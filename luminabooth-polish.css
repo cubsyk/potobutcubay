@@ -193,3 +193,14 @@ body #stripCanvas { max-height: 70vh; }
 
   body #toastContainer { bottom: 5rem; left: 1rem; right: 1rem; align-items: center; }
 }
+
+@media (max-width: 1023px) {
+  body main[data-step="3"] #stepSettings {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .75rem .75rem 6rem;           /* ruang bawah biar tidak ketutup bar ① ② ③ */
+    border-radius: 1.25rem;
+  }
+  body main[data-step="3"] #stepSettings > div:first-child { display: none; }  /* judul "Pengaturan Studio", hemat ruang */
+}
